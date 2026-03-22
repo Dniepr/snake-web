@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1"
+    />
+    <meta name="theme-color" content="#0f1419" />
+    <meta name="description" content="Classic Snake with a modern look — works great on Android." />
+    <title>Snake</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="hud">
+        <div class="hud__panel">
+          <span class="hud__label">Score</span>
+          <span id="score" class="hud__value">0</span>
+        </div>
+        <div class="hud__panel">
+          <span class="hud__label">Best</span>
+          <span id="best" class="hud__value">0</span>
+        </div>
+        <button type="button" id="btn-pause" class="hud__btn" aria-label="Pause">Pause</button>
+      </header>
+
+      <div class="stage-wrap">
+        <canvas id="game" aria-label="Snake game board"></canvas>
+        <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+          <div class="overlay__card">
+            <h2 id="overlay-title" class="overlay__title">Snake</h2>
+            <p id="overlay-msg" class="overlay__msg">Tap Play to start</p>
+            <button type="button" id="btn-primary" class="overlay__btn">Play</button>
+            <p class="overlay__hint">Swipe or use the pad to steer. Space pauses on keyboard.</p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="dpad" aria-label="Direction controls">
+        <div class="dpad__row">
+          <button type="button" class="dpad__btn dpad__spacer" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="dpad__btn" data-dir="up" aria-label="Up">▲</button>
+          <button type="button" class="dpad__btn dpad__spacer" tabindex="-1" aria-hidden="true"></button>
+        </div>
+        <div class="dpad__row">
+          <button type="button" class="dpad__btn" data-dir="left" aria-label="Left">◀</button>
+          <button type="button" class="dpad__btn dpad__center" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="dpad__btn" data-dir="right" aria-label="Right">▶</button>
+        </div>
+        <div class="dpad__row">
+          <button type="button" class="dpad__btn dpad__spacer" tabindex="-1" aria-hidden="true"></button>
+          <button type="button" class="dpad__btn" data-dir="down" aria-label="Down">▼</button>
+          <button type="button" class="dpad__btn dpad__spacer" tabindex="-1" aria-hidden="true"></button>
+        </div>
+      </nav>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
